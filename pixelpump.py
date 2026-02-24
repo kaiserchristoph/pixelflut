@@ -59,9 +59,10 @@ def send_pixels(pixel_array, host='localhost', port=1337):
         sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         # sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
         sock.connect((host, port))
+        encoded_pixel_array = [pixels.encode('utf-8') for pixels in pixel_array]
         while True:
-            for pixels in pixel_array:
-                sock.sendall(pixels.encode('utf-8'))
+            for pixels in encoded_pixel_array:
+                sock.sendall(pixels)
     except Exception as e:
         print(f"Error sending pixels: {e}")
         return
